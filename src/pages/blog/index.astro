@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import fs from 'fs';
+import path from 'path';
+
+// Get all blog files
+const blogDir = path.join(process.cwd(), 'src/content/blog');
+const blogFiles = fs.readdirSync(blogDir).filter((file) => file.endsWith('.md'));
+
+interface BlogPost {
+  title: string;
+  author: string;
+  date: string;
+  description: string;
+  slug: string;
+}
+
+const posts: BlogPost[] = [];
+
+for (const file of blogFiles) {
+  const content = fs.readFileSync(path.join(blogDir, file), 'utf-8');
+  const match = content.match(/---\n([\s\S]*?)\n---/);
+  if (match) {
+    const frontmatter = match[1];
+    const titleMatch = frontmatter.match(/title:\s*"([^"]*)"/);
+    const authorMatch = frontmatter.match(/author:\s*"([^"]*)"/);
+    const dateMatch = frontmatter.match(/date:\s*"([^"]*)"/);
+    const descriptionMatch = frontmatter.match(/description:\s*"([^"]*)"/);
+    
+    if (titleMatch && authorMatch && dateMatch && descriptionMatch) {
+      posts.push({
+        title: titleMatch[1],
+        author: authorMatch[1],
+        date: dateMatch[1],
+        description: descriptionMatch[1],
+        slug: file.replace('.md', ''),
+      });
+    }
+  }
+}
+
+// Sort posts by date (newest first)
+posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+---
+
+<Layout
+  title="Gaming Blog | Bits and Bytes Cafe"
+  description="Read gaming setup guides, esports news, and community stories from Bits and Bytes Cafe."
+>
+  <section class="py-20 bg-gray-950 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="section-title text-center">Gaming Blog</h1>
+      <p class="section-subtitle text-center">Latest articles, tips, and community stories</p>
+
+      {posts.length > 0 ? (
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+          {posts.map((post) => (
+            <a href={`/blog/${post.slug}`} class="card hover:border-secondary group">
+              <div class="flex flex-col h-full">
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-violet-400 transition-colors line-clamp-2">
+                  {post.title}
+                </h3>
+                
+                <p class="text-gray-400 mb-4 line-clamp-3 flex-grow">
+                  {post.description}
+                </p>
+                
+                <div class="border-t border-gray-700 pt-4">
+                  <p class="text-sm text-gray-500 mb-2">By {post.author}</p>
+                  <p class="text-sm text-violet-400 font-semibold">
+                    {new Date(post.date).toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'long', 
+                      day: 'numeric' 
+                    })}
+                  </p>
+                </div>
+                
+                <div class="mt-4 text-violet-400 font-semibold group-hover:translate-x-2 transition-transform">
+                  Read More →
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-12">
+          <p class="text-gray-400">No blog posts yet. Check back soon!</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>

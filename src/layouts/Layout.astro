@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Bits and Bytes Cafe is a modern internet gaming cafe with high-end PCs, esports events, cafe dining, and a thriving local gaming community.',
+  image = '/social-preview.jpg',
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImageURL = Astro.site ? new URL(image, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="theme-color" content="#111827" />
+    <meta name="format-detection" content="telephone=no, address=no, email=no" />
+    {canonicalURL && <link rel="canonical" href={canonicalURL.toString()} />}
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Bits and Bytes Cafe" />
+    {canonicalURL && <meta property="og:url" content={canonicalURL.toString()} />}
+    {socialImageURL && <meta property="og:image" content={socialImageURL.toString()} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImageURL && <meta name="twitter:image" content={socialImageURL.toString()} />}
+
+    <title>{title}</title>
+  </head>
+  <body class="bg-gray-950 text-gray-100">
+    <nav class="sticky top-0 z-50 bg-gray-900 border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-8">
+            <a href="/" class="text-2xl font-bold text-violet-400">🎮 Bits and Bytes Cafe</a>
+            <div class="hidden md:flex gap-8">
+              <a href="/" class="hover:text-violet-400 transition-colors">Home</a>
+              <a href="/pricing" class="hover:text-violet-400 transition-colors">Pricing</a>
+              <a href="/menu" class="hover:text-violet-400 transition-colors">Menu</a>
+              <a href="/events" class="hover:text-violet-400 transition-colors">Events</a>
+              <a href="/blog" class="hover:text-violet-400 transition-colors">Blog</a>
+            </div>
+          </div>
+          <!-- <a href="/pricing" class="btn-primary hidden sm:block">Book Now</a> -->
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="bg-gray-900 border-t border-gray-800 py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+          <div>
+            <h3 class="text-lg font-bold text-violet-400 mb-4">Bits and Bytes Cafe</h3>
+            <p class="text-gray-400">The ultimate destination for gaming enthusiasts.</p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li><a href="/" class="hover:text-violet-400">Home</a></li>
+              <li><a href="/pricing" class="hover:text-violet-400">Pricing</a></li>
+              <li><a href="/menu" class="hover:text-violet-400">Menu</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Community</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li><a href="/events" class="hover:text-violet-400">Events</a></li>
+              <li><a href="/blog" class="hover:text-violet-400">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Contact</h4>
+            <p class="text-gray-400">📧 <a href="mailto:info@bitsandbytes.cafe" class="hover:text-violet-400">info@bitsandbytes.cafe</a></p>
+            <p class="text-gray-400">📞 <a href="tel:+15551234567" class="hover:text-violet-400">(555) 123-4567</a></p>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8">
+          <p class="text-center text-gray-500">&copy; 2026 Bits and Bytes Cafe. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

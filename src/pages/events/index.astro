@@ -1,0 +1,123 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import fs from 'fs';
+import path from 'path';
+
+// Get all event files
+const eventsDir = path.join(process.cwd(), 'src/content/events');
+const eventFiles = fs.readdirSync(eventsDir).filter((file) => file.endsWith('.md'));
+
+interface Event {
+  title: string;
+  date: string;
+  time: string;
+  description: string;
+  image: string;
+  prizePool?: string;
+  participants?: string;
+  slug: string;
+}
+
+const events: Event[] = [];
+
+for (const file of eventFiles) {
+  const content = fs.readFileSync(path.join(eventsDir, file), 'utf-8');
+  const match = content.match(/---\n([\s\S]*?)\n---/);
+  if (match) {
+    const frontmatter = match[1];
+    const titleMatch = frontmatter.match(/title:\s*"([^"]*)"/);
+    const dateMatch = frontmatter.match(/date:\s*"([^"]*)"/);
+    const timeMatch = frontmatter.match(/time:\s*"([^"]*)"/);
+    const descriptionMatch = frontmatter.match(/description:\s*"([^"]*)"/);
+    const imageMatch = frontmatter.match(/image:\s*"([^"]*)"/);
+    const prizePoolMatch = frontmatter.match(/prizePool:\s*"([^"]*)"/);
+    const participantsMatch = frontmatter.match(/participants:\s*"([^"]*)"/);
+    
+    if (titleMatch && dateMatch && timeMatch && descriptionMatch && imageMatch) {
+      events.push({
+        title: titleMatch[1],
+        date: dateMatch[1],
+        time: timeMatch[1],
+        description: descriptionMatch[1],
+        image: imageMatch[1],
+        prizePool: prizePoolMatch?.[1],
+        participants: participantsMatch?.[1],
+        slug: file.replace('.md', ''),
+      });
+    }
+  }
+}
+
+// Sort events by date
+events.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+---
+
+<Layout
+  title="Gaming Events | Bits and Bytes Cafe"
+  description="Discover upcoming esports tournaments, community nights, and special gaming events hosted by Bits and Bytes Cafe."
+>
+  <section class="py-20 bg-gray-950 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="section-title text-center">Upcoming Events</h1>
+      <p class="section-subtitle text-center">Join our exciting tournaments and gaming events</p>
+
+      {events.length > 0 ? (
+        <div class="grid gap-8 mt-12">
+          {events.map((event) => (
+            <div class="card border-2 border-gray-700 hover:border-secondary transition-colors">
+              <div class="flex flex-col md:flex-row gap-8">
+                <div class="text-6xl flex-shrink-0">{event.image}</div>
+                <div class="flex-grow">
+                  <h3 class="text-3xl font-bold mb-2">{event.title}</h3>
+                  <p class="text-gray-400 mb-4">{event.description}</p>
+                  
+                  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div>
+                      <p class="text-gray-500 text-sm">DATE</p>
+                      <p class="font-semibold">{event.date}</p>
+                    </div>
+                    <div>
+                      <p class="text-gray-500 text-sm">TIME</p>
+                      <p class="font-semibold">{event.time}</p>
+                    </div>
+                    {event.prizePool && (
+                      <div>
+                        <p class="text-gray-500 text-sm">PRIZE POOL</p>
+                        <p class="font-semibold text-violet-400">{event.prizePool}</p>
+                      </div>
+                    )}
+                    {event.participants && (
+                      <div>
+                        <p class="text-gray-500 text-sm">PARTICIPANTS</p>
+                        <p class="font-semibold">{event.participants}</p>
+                      </div>
+                    )}
+                  </div>
+                  
+                  <a href={`/events/${event.slug}`} class="btn-primary inline-block">
+                    Learn More
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-12">
+          <p class="text-gray-400">No events scheduled yet. Check back soon!</p>
+        </div>
+      )}
+
+      <!-- Event Submission Section -->
+      <div class="mt-20 pt-20 border-t border-gray-800">
+        <div class="bg-gradient-to-r from-secondary to-accent p-8 rounded-lg text-center">
+          <h2 class="text-3xl font-bold text-white mb-4">Want to Host an Event?</h2>
+          <p class="text-gray-100 mb-6">Contact us to organize tournaments or gaming events at Bits and Bytes Cafe</p>
+          <a href="mailto:events@Bits and Bytes Cafe.com" class="inline-block px-8 py-3 bg-white text-violet-400 font-bold rounded-lg hover:bg-gray-100 transition-colors">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

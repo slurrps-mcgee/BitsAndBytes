@@ -1,0 +1,198 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import fs from 'fs';
+import path from 'path';
+
+// Get all possible blog post slugs for static generation
+export async function getStaticPaths() {
+  const blogDir = path.join(process.cwd(), 'src/content/blog');
+  const blogFiles = fs.readdirSync(blogDir).filter((file) => file.endsWith('.md'));
+  
+  return blogFiles.map((file) => ({
+    params: { slug: file.replace('.md', '') },
+  }));
+}
+
+// Get the current blog post data
+const { slug } = Astro.params;
+const blogDir = path.join(process.cwd(), 'src/content/blog');
+const filePath = path.join(blogDir, `${slug}.md`);
+const content = fs.readFileSync(filePath, 'utf-8');
+
+// Parse frontmatter and markdown
+const match = content.match(/---\n([\s\S]*?)\n---([\s\S]*)/);
+const frontmatter = match ? match[1] : '';
+const markdown = match ? match[2] : '';
+
+// Extract frontmatter fields
+const titleMatch = frontmatter.match(/title:\s*"([^"]*)"/);
+const authorMatch = frontmatter.match(/author:\s*"([^"]*)"/);
+const dateMatch = frontmatter.match(/date:\s*"([^"]*)"/);
+const descriptionMatch = frontmatter.match(/description:\s*"([^"]*)"/);
+
+const title = titleMatch ? titleMatch[1] : 'Blog Post';
+const author = authorMatch ? authorMatch[1] : 'Anonymous';
+const postDate = dateMatch ? dateMatch[1] : '';
+const description = descriptionMatch ? descriptionMatch[1] : '';
+
+// Simple markdown to HTML conversion
+function markdownToHtml(md: string): string {
+  let html = md
+    .replace(/^## (.*?)$/gm, '<h2 class="text-2xl font-bold mt-6 mb-4 text-violet-400">$1</h2>')
+    .replace(/^### (.*?)$/gm, '<h3 class="text-xl font-bold mt-4 mb-3">$1</h3>')
+    .replace(/^- (.*?)$/gm, '<li class="ml-4">$1</li>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '</p><p class="mb-4">')
+    .replace(/^(?!<[hl])(.+)$/gm, '<p class="mb-4">$1</p>');
+  
+  // Wrap consecutive list items in ul tags
+  html = html.replace(/(?:\s*<li[^>]*>.*?<\/li>)+/s, (match) => {
+    const cleaned = match.trim();
+    return '<ul class="list-disc list-inside space-y-2 mb-4">' + cleaned + '</ul>';
+  });
+  
+  return html.replace(/<p class="mb-4"><\/p>/g, '');
+}
+
+const htmlContent = markdownToHtml(markdown.trim());
+
+// Get all blog posts for navigation
+const blogDirNav = path.join(process.cwd(), 'src/content/blog');
+const blogFilesNav = fs.readdirSync(blogDirNav).filter((file) => file.endsWith('.md'));
+
+interface BlogPost {
+  title: string;
+  author: string;
+  date: string;
+  description: string;
+  slug: string;
+}
+
+const allPosts: BlogPost[] = [];
+
+for (const file of blogFilesNav) {
+  const postContent = fs.readFileSync(path.join(blogDirNav, file), 'utf-8');
+  const postMatch = postContent.match(/---\n([\s\S]*?)\n---/);
+  if (postMatch) {
+    const postFrontmatter = postMatch[1];
+    const postTitleMatch = postFrontmatter.match(/title:\s*"([^"]*)"/);
+    const postAuthorMatch = postFrontmatter.match(/author:\s*"([^"]*)"/);
+    const postDateMatch = postFrontmatter.match(/date:\s*"([^"]*)"/);
+    const postDescriptionMatch = postFrontmatter.match(/description:\s*"([^"]*)"/);
+    
+    if (postTitleMatch && postAuthorMatch && postDateMatch && postDescriptionMatch) {
+      allPosts.push({
+        title: postTitleMatch[1],
+        author: postAuthorMatch[1],
+        date: postDateMatch[1],
+        description: postDescriptionMatch[1],
+        slug: file.replace('.md', ''),
+      });
+    }
+  }
+}
+
+// Get related posts (other posts)
+const relatedPosts = allPosts.filter(p => p.slug !== slug).slice(0, 3);
+---
+
+<Layout
+  title={`${title} | Bits and Bytes Cafe Blog`}
+  description={description}
+  type="article"
+>
+  <section class="py-20 bg-gray-950 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+      <a href="/blog" class="text-violet-400 hover:text-cyan-400 mb-8 inline-block">← Back to Blog</a>
+      
+      <article class="card border-2 border-gray-700 mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">{title}</h1>
+        
+        <div class="flex flex-wrap gap-4 pb-6 border-b border-gray-700 mb-8 text-gray-400">
+          <span>By <strong class="text-white">{author}</strong></span>
+          <span>•</span>
+          <span>{new Date(postDate).toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+          })}</span>
+          <span>•</span>
+          <span id="readTime">5 min read</span>
+        </div>
+        
+        <div class="prose prose-invert max-w-none">
+          <Fragment set:html={htmlContent} />
+        </div>
+      </article>
+
+      <!-- Related Posts -->
+      {relatedPosts.length > 0 && (
+        <div>
+          <h2 class="text-3xl font-bold mb-8">Related Articles</h2>
+          <div class="grid gap-6">
+            {relatedPosts.map((post) => (
+              <a href={`/blog/${post.slug}`} class="card hover:border-secondary group">
+                <h3 class="text-xl font-bold mb-2 group-hover:text-violet-400 transition-colors">
+                  {post.title}
+                </h3>
+                <p class="text-gray-400 mb-3 line-clamp-2">{post.description}</p>
+                <div class="flex justify-between items-center text-sm text-gray-500">
+                  <span>By {post.author}</span>
+                  <span class="text-violet-400 font-semibold group-hover:translate-x-1 transition-transform">
+                    Read →
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    color: #d1d5db;
+  }
+
+  .prose strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .prose h2 {
+    color: #7c3aed;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose h3 {
+    color: #ffffff;
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose li {
+    color: #d1d5db;
+    margin-left: 1rem;
+  }
+
+  .prose ul {
+    list-style-type: disc;
+    margin-bottom: 1rem;
+  }
+</style>
+
+<script>
+  // Calculate approximate read time
+  const content = document.querySelector('.prose')?.textContent || '';
+  const words = content.split(/\s+/).length;
+  const readTime = Math.ceil(words / 200);
+  const readTimeEl = document.getElementById('readTime');
+  if (readTimeEl) {
+    readTimeEl.textContent = `${readTime} min read`;
+  }
+</script>

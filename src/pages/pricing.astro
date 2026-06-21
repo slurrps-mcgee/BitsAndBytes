@@ -1,0 +1,138 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Gaming Cafe Pricing | Bits and Bytes Cafe"
+  description="Explore hourly gaming rates, premium PC packages, memberships, and group booking deals at Bits and Bytes Cafe."
+>
+  <section class="py-20 bg-gray-950 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20">
+        <!--PC, Console, Tabletop Gaming Rates -->
+        <h1 class="section-title text-center">Gaming Hourly Rates</h1>
+        <p class="section-subtitle text-center">
+          Hourly rates for PC, console, and tabletop gaming
+        </p>
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <div class="card border-2 border-gray-700 hover:border-violet-600">
+            <h3 class="text-2xl font-bold mb-2">PC Gaming</h3>
+            <p class="text-gray-400 mb-4">
+              High-end gaming PCs with the latest graphics cards
+            </p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold">$10</span>
+              <span class="text-gray-400">/hour</span>
+            </div>
+          </div>
+          <div class="card border-2 border-gray-700 hover:border-violet-600">
+            <h3 class="text-2xl font-bold mb-2">Console Gaming</h3>
+            <p class="text-gray-400 mb-4">
+              Play on the latest consoles in a comfortable lounge
+            </p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold">$8</span>
+              <span class="text-gray-400">/hour</span>
+            </div>
+          </div>
+          <div class="card border-2 border-gray-700 hover:border-violet-600">
+            <h3 class="text-2xl font-bold mb-2">Tabletop Gaming</h3>
+            <p class="text-gray-400 mb-4">
+              Engage in board games and tabletop adventures
+            </p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold">$5</span>
+              <span class="text-gray-400">/all day</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-20">
+        <h1 class="section-title text-center">Membership Plans</h1>
+        <p class="section-subtitle text-center">
+          Choose the perfect plan for your gaming needs
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8 mt-12">
+          <!-- Casual Plan -->
+          <div class="card border-2 border-gray-700 hover:border-violet-600">
+            <h3 class="text-2xl font-bold mb-2">Casual Gamer</h3>
+            <p class="text-gray-400 mb-4">Perfect for casual gaming sessions</p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold">$10</span>
+              <span class="text-gray-400">/month</span>
+            </div>
+            <ul class="space-y-3 mb-8 text-gray-400">
+              <li>✓ 2 free hours a month</li>
+              <li>✓ Priority Support</li>
+              <li>✓ Access to Exclusive Tournaments</li>
+            </ul>
+          </div>
+
+          <!-- Pro Plan -->
+          <div class="card border-2 border-gray-700 hover:border-violet-600">
+            <!-- <div
+              class="mb-4 inline-block px-3 py-1 bg-violet-600 text-white rounded-full text-sm"
+            >
+              Most Popular
+            </div> -->
+            <h3 class="text-2xl font-bold mb-2">Pro Player</h3>
+            <p class="text-gray-400 mb-4">For serious competitive gaming</p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold">$12</span>
+              <span class="text-gray-400">/month</span>
+            </div>
+            <ul class="space-y-3 mb-8 text-gray-400">
+              <li>✓ 3 free hours a month</li>
+              <li>✓ Priority Support</li>
+              <li>✓ Access to Exclusive Tournaments</li>
+            </ul>
+          </div>
+
+          <!-- Elite Plan -->
+          <div class="card border-2 border-gray-700 hover:border-violet-600">
+            <h3 class="text-2xl font-bold mb-2">Elite Gaming</h3>
+            <p class="text-gray-400 mb-4">The ultimate gaming experience</p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold">$25</span>
+              <span class="text-gray-400">/month</span>
+            </div>
+            <ul class="space-y-3 mb-8 text-gray-400">
+              <li>✓ 4 free hours a month</li>
+              <li>✓ Priority Support</li>
+              <li>✓ Access to Exclusive Tournaments</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packages Section -->
+      <!-- <div class="mt-20 pt-20 border-t border-gray-800">
+        <h2 class="section-title text-center mb-12">Special Packages</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="card">
+            <h3 class="text-2xl font-bold mb-4">5-Hour Pass</h3>
+            <p class="text-gray-400 mb-6">Save 15% on any plan when you purchase 5 hours</p>
+            <div class="text-3xl font-bold text-violet-400">Starting at $34</div>
+          </div>
+          <div class="card">
+            <h3 class="text-2xl font-bold mb-4">Monthly Membership</h3>
+            <p class="text-gray-400 mb-6">Unlimited access + exclusive member benefits</p>
+            <div class="text-3xl font-bold text-violet-400">$199/month</div>
+          </div>
+          <div class="card">
+            <h3 class="text-2xl font-bold mb-4">Tournament Pass</h3>
+            <p class="text-gray-400 mb-6">Access to all tournaments + premium seating</p>
+            <div class="text-3xl font-bold text-violet-400">$99/month</div>
+          </div>
+          <div class="card">
+            <h3 class="text-2xl font-bold mb-4">Group Booking</h3>
+            <p class="text-gray-400 mb-6">Book 5+ stations and get 20% off</p>
+            <div class="text-3xl font-bold text-violet-400">20% Discount</div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </section>
+</Layout>
