@@ -1,12 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
 export default defineConfig({
-  integrations: [],
-  markdown: {
-    shikiConfig: {
-      theme: 'github-dark',
-    },
-  },
+  site: 'https://bitsandbytes.quantumcode.dev',
+  vite: {
+    plugins: [tailwindcss()]
+  }
 });
