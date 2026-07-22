@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -27,7 +27,7 @@ const {
   participants,
 } = event.data;
 
-const { Content } = await event.render();
+const { Content } = await render(event);
 ---
 
 <Layout

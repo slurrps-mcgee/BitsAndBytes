@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -24,7 +24,7 @@ const {
   description,
 } = post.data;
 
-const { Content } = await post.render();
+const { Content } = await render(post);
 
 const allPosts = await getCollection("blog");
 
