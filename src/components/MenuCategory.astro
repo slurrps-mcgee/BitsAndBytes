@@ -1,0 +1,24 @@
+---
+import RuleList from './RuleList.astro';
+import MenuItem from './MenuItem.astro';
+
+interface Props {
+  name: string;
+  items: readonly { name: string; price: string; desc: string }[];
+}
+
+const { name, items } = Astro.props;
+---
+
+<div class="mt-14 first:mt-8">
+  <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-bright mb-2">
+    {name}
+  </h2>
+  <RuleList class="">
+    {
+      items.map((item) => (
+        <MenuItem name={item.name} price={item.price} desc={item.desc} />
+      ))
+    }
+  </RuleList>
+</div>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  body: string;
+  price: string;
+  unit: string;
+}
+
+const { title, body, price, unit } = Astro.props;
+---
+
+<li class="grid md:grid-cols-12 gap-3 md:gap-8 py-7 md:py-9 items-baseline">
+  <div class="md:col-span-4">
+    <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight">
+      {title}
+    </h2>
+  </div>
+  <p class="md:col-span-5 text-muted leading-relaxed">{body}</p>
+  <div class="md:col-span-3 md:text-right">
+    <span class="font-display text-4xl font-bold text-bright tabular-nums">{price}</span>
+    <span class="text-muted ml-1">{unit}</span>
+  </div>
+</li>

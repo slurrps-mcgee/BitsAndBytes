@@ -1,0 +1,16 @@
+---
+import '../styles/components/PageHeader.css';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  eyebrow?: string;
+  as?: 'h1' | 'h2';
+}
+
+const { title, subtitle, eyebrow, as: Tag = 'h1' } = Astro.props;
+---
+
+{eyebrow && <p class="page-header__eyebrow">{eyebrow}</p>}
+<Tag class="section-title">{title}</Tag>
+{subtitle && <p class="section-subtitle">{subtitle}</p>}

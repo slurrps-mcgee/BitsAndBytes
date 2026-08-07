@@ -1,0 +1,17 @@
+.tier-panel {
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--depth) 70%, var(--signal));
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--depth) 25%, var(--ink));
+  transition: border-color 0.2s ease;
+}
+
+@media (min-width: 48rem) {
+  .tier-panel {
+    padding: 2rem;
+  }
+}
+
+.tier-panel:hover {
+  border-color: var(--signal);
+}

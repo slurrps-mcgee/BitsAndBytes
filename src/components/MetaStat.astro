@@ -1,0 +1,33 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  emphasize?: boolean;
+  size?: 'sm' | 'lg';
+}
+
+const { label, value, emphasize = false, size = 'sm' } = Astro.props;
+---
+
+<div>
+  <p
+    class:list={[
+      'text-muted',
+      'uppercase',
+      'tracking-wider',
+      'text-xs',
+      size === 'lg' ? 'mb-1' : 'mb-0.5',
+    ]}
+  >
+    {label}
+  </p>
+  <p
+    class:list={[
+      'font-semibold',
+      size === 'lg' && 'font-display text-xl',
+      emphasize ? 'text-bright' : 'text-foam',
+    ]}
+  >
+    {value}
+  </p>
+</div>

@@ -1,0 +1,95 @@
+.band-depth {
+  background-color: var(--depth);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 50%, color-mix(in srgb, var(--signal) 30%, transparent), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, color-mix(in srgb, var(--pulse) 20%, transparent), transparent 50%);
+}
+
+.cta-band {
+  position: relative;
+}
+
+.cta-band--default {
+  padding: 6rem 1rem;
+}
+
+@media (min-width: 40rem) {
+  .cta-band--default {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .cta-band--default {
+    padding-block: 7rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cta-band--default {
+    padding-inline: 2rem;
+  }
+}
+
+.cta-band--compact {
+  padding: 3rem 1.5rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .cta-band--compact {
+    padding: 3.5rem 2.5rem;
+  }
+}
+
+.cta-band__inner {
+  position: relative;
+  z-index: 10;
+}
+
+.cta-band__inner--default {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.cta-band__inner--compact {
+  max-width: 36rem;
+}
+
+.cta-band__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foam);
+}
+
+.cta-band__title--default {
+  font-size: 2.25rem;
+  max-width: 32rem;
+}
+
+@media (min-width: 48rem) {
+  .cta-band__title--default {
+    font-size: 3rem;
+  }
+}
+
+.cta-band__title--compact {
+  font-size: 1.875rem;
+}
+
+.cta-band__body {
+  color: color-mix(in srgb, var(--foam) 80%, transparent);
+}
+
+.cta-band__body--default {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  max-width: 28rem;
+}
+
+.cta-band__body--compact {
+  margin-top: 0.75rem;
+  line-height: 1.625;
+}

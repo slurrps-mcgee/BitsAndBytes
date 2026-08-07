@@ -1,0 +1,35 @@
+---
+import '../styles/atmosphere.css';
+import '../styles/components/CtaBand.css';
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  body: string;
+  href: string;
+  cta: string;
+  class?: string;
+  compact?: boolean;
+}
+
+const {
+  title,
+  body,
+  href,
+  cta,
+  class: className = '',
+  compact = false,
+} = Astro.props;
+
+const size = compact ? 'compact' : 'default';
+---
+
+<section
+  class:list={['cta-band', `cta-band--${size}`, 'band-depth', 'surface-grid', className]}
+>
+  <div class:list={['cta-band__inner', `cta-band__inner--${size}`]}>
+    <h2 class:list={['cta-band__title', `cta-band__title--${size}`]}>{title}</h2>
+    <p class:list={['cta-band__body', `cta-band__body--${size}`]}>{body}</p>
+    <Button href={href} class="mt-6 md:mt-8">{cta}</Button>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import { site, navItems } from '../content/data/site';
+import BrandMark from './BrandMark.astro';
+---
+
+<footer class="mt-auto border-t border-signal/40 bg-depth">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14">
+    <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-sm">
+        <div class="flex items-center gap-3">
+          <BrandMark class="w-8 h-8 shrink-0" title="" />
+          <p class="font-display text-2xl font-bold tracking-tight text-foam">{site.name}</p>
+        </div>
+        <p class="mt-2 text-muted text-sm leading-relaxed">{site.footerTagline}</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm list-none m-0 p-0">
+          {
+            navItems
+              .filter((item) => item.href !== '/')
+              .map((item) => (
+                <li>
+                  <a href={item.href} class="text-muted hover:text-bright transition-colors">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </nav>
+
+      <address class="text-sm text-muted space-y-1 not-italic">
+        <p>
+          <a href={`mailto:${site.email}`} class="hover:text-bright transition-colors">
+            {site.email}
+          </a>
+        </p>
+        <p>
+          <a href={site.phoneHref} class="hover:text-bright transition-colors">
+            {site.phone}
+          </a>
+        </p>
+      </address>
+    </div>
+
+    <p class="mt-10 pt-6 border-t border-signal/25 text-center text-xs text-muted">
+      <span aria-hidden="true">&copy;</span>
+      <span class="sr-only">Copyright</span>
+      {' '}2026 {site.fullName}. All rights reserved.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,70 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  date?: string;
+  author?: string;
+  compact?: boolean;
+}
+
+const { href, title, description, date, author, compact = false } = Astro.props;
+
+const formattedDate = date
+  ? new Date(date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
+  : undefined;
+---
+
+<li>
+  <a href={href} class:list={['block', 'group', compact ? 'py-6' : 'py-8 md:py-10']}>
+    {
+      formattedDate && date && (
+        <p class="text-sm text-signal tabular-nums mb-2">
+          <time datetime={date}>{formattedDate}</time>
+        </p>
+      )
+    }
+    <h2
+      class:list={[
+        'font-display',
+        'font-bold',
+        'tracking-tight',
+        'text-foam',
+        'group-hover:text-bright',
+        'transition-colors',
+        compact ? 'text-xl' : 'text-2xl md:text-3xl',
+      ]}
+    >
+      {title}
+    </h2>
+    <p
+      class:list={[
+        'text-muted',
+        'leading-relaxed',
+        'line-clamp-2',
+        compact ? 'mt-2 text-sm' : 'mt-3',
+      ]}
+    >
+      {description}
+    </p>
+    <p class:list={['text-sm', compact ? 'mt-3 text-pulse group-hover:underline underline-offset-4' : 'mt-4 text-muted']}>
+      {
+        compact ? (
+          'Read →'
+        ) : (
+          <>
+            {author && <>By {author}</>}
+        <span class="text-pulse ml-3 group-hover:underline underline-offset-4">
+              <span class="sr-only">Read article: {title}. </span>
+              Read →
+            </span>
+          </>
+        )
+      }
+    </p>
+  </a>
+</li>

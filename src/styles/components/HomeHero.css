@@ -1,0 +1,48 @@
+.mesh-hero {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 15% 20%, color-mix(in srgb, var(--depth) 85%, transparent), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 30%, color-mix(in srgb, var(--signal) 35%, transparent), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 50% 85%, color-mix(in srgb, var(--pulse) 22%, transparent), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 70% 70%, color-mix(in srgb, var(--bright) 15%, transparent), transparent 60%);
+}
+
+.scan-soft {
+  position: relative;
+}
+
+.scan-soft::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    color-mix(in srgb, var(--foam) 4%, transparent) 3px,
+    color-mix(in srgb, var(--foam) 4%, transparent) 4px
+  );
+  opacity: 0.7;
+  z-index: 0;
+}
+
+.animate-rise {
+  animation: rise-in 0.9s ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 0.9s ease-out 0.15s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.9s ease-out 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-rise-delay-2 {
+    animation: none;
+  }
+}

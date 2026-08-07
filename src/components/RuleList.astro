@@ -1,0 +1,13 @@
+---
+import '../styles/components/RuleList.css';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'mt-2' } = Astro.props;
+---
+
+<ul class:list={['rule-list', 'border-y', 'border-depth/80', className]}>
+  <slot />
+</ul>

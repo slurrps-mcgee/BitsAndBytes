@@ -1,0 +1,33 @@
+---
+import '../styles/components/MembershipCard.css';
+
+interface Props {
+  title: string;
+  body: string;
+  price: string;
+  perks: readonly string[];
+}
+
+const { title, body, price, perks } = Astro.props;
+---
+
+<div class="tier-panel">
+  <h3 class="font-display text-2xl font-bold tracking-tight">{title}</h3>
+  <p class="mt-2 text-muted text-sm leading-relaxed">{body}</p>
+  <div class="mt-6 mb-8">
+    <span class="font-display text-4xl font-bold text-pulse tabular-nums">{price}</span>
+    <span class="text-muted">/month</span>
+  </div>
+  <ul class="space-y-3 text-muted text-sm">
+    {
+      perks.map((perk) => (
+        <li class="flex gap-3">
+          <span class="text-signal shrink-0" aria-hidden="true">
+            —
+          </span>
+          <span>{perk}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

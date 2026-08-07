@@ -1,0 +1,16 @@
+---
+import '../styles/components/Button.css';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+}
+
+const { href, variant = 'primary', class: className = '' } = Astro.props;
+const base = variant === 'primary' ? 'btn-primary' : 'btn-secondary';
+---
+
+<a href={href} class:list={[base, className]}>
+  <slot />
+</a>

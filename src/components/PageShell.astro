@@ -1,0 +1,17 @@
+---
+import '../styles/components/PageShell.css';
+
+interface Props {
+  width?: 'wide' | 'narrow';
+  class?: string;
+}
+
+const { width = 'wide', class: className = '' } = Astro.props;
+const maxWidth = width === 'narrow' ? 'max-w-3xl' : 'max-w-6xl';
+---
+
+<section class:list={['page-shell', className]}>
+  <div class:list={[maxWidth, 'mx-auto']}>
+    <slot />
+  </div>
+</section>

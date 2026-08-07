@@ -1,0 +1,22 @@
+.page-shell {
+  padding: 4rem 1rem;
+  background-color: var(--ink);
+}
+
+@media (min-width: 40rem) {
+  .page-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .page-shell {
+    padding-block: 6rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page-shell {
+    padding-inline: 2rem;
+  }
+}

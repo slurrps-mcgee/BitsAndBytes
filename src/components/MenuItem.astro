@@ -1,0 +1,19 @@
+---
+import '../styles/components/MenuItem.css';
+
+interface Props {
+  name: string;
+  price: string;
+  desc: string;
+}
+
+const { name, price, desc } = Astro.props;
+---
+
+<li class="menu-row">
+  <div class="min-w-0">
+    <h3 class="font-display text-lg font-semibold text-foam">{name}</h3>
+    <p class="text-sm text-muted mt-1 leading-relaxed">{desc}</p>
+  </div>
+  <span class="price">{price}</span>
+</li>

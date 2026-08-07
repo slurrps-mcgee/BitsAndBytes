@@ -1,0 +1,15 @@
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+
+.menu-row .price {
+  flex-shrink: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--bright);
+  font-family: var(--font-display);
+}

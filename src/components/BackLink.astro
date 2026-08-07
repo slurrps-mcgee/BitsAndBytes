@@ -1,0 +1,14 @@
+---
+import '../styles/components/BackLink.css';
+
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a href={href} class="back-link">
+  <span aria-hidden="true">← </span>{label}
+</a>
